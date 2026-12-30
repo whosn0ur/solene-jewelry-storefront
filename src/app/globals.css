@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-espresso);
+  color: var(--ink-on-dark);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-brown);
+  color: var(--ink-on-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Display typography helper */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Small widely-spaced uppercase editorial label */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Subtle hairlines */
+.hairline-dark {
+  border-color: var(--line-on-dark);
+}
+
+.hairline-light {
+  border-color: var(--line-on-light);
+}
+
+/* Container utility */
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Atmospheric hero motion — slow, restrained, GPU-composited */
+@keyframes lightRayDrift {
+  0%, 100% {
+    opacity: 0.48;
+    transform: rotate(-28deg) translateX(0%) scaleX(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: rotate(-26deg) translateX(3%) scaleX(1.06);
+  }
+}
+
+@keyframes waterShimmer {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translateX(-4%) scaleY(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translateX(4%) scaleY(1.08);
+  }
+}
+
+.hero-light-ray {
+  animation: lightRayDrift 16s ease-in-out infinite;
+}
+
+.hero-water-shimmer {
+  animation: waterShimmer 11s ease-in-out infinite;
+}
+
+/* Focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 1.5px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-espresso);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(241, 217, 168, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(241, 217, 168, 0.48);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-light-ray,
+  .hero-water-shimmer {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

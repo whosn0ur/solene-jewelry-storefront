@@ -1,0 +1,69 @@
+/* ==========================================================================
+   SOLÈNE — BRAND THEME TOKENS
+   Edit ONLY this file to rebrand colors, surfaces, borders, and typography.
+   Every component references these CSS variables.
+   ========================================================================== */
+
+:root {
+  /* Core Palette (provided brand colors) */
+  --color-espresso: #2c1a0b;        /* Deepest shadow brown */
+  --color-brown-dark: #432913;      /* Elevated dark surface */
+  --color-brown: #603e1e;           /* Main brand background */
+  --color-brown-soft: #754e29;      /* Hover / subtle lift */
+  --color-brown-light: #8d6338;     /* Warm umber accent */
+
+  --color-champagne: #f8ecd4;       /* Brightest highlight / light card */
+  --color-pale-gold: #f1d9a8;       /* Primary text on dark, light section bg */
+  --color-pale-gold-muted: #d5ba86; /* Secondary text on dark */
+  --color-pale-gold-dim: #b49664;   /* Labels, hairlines, metadata */
+
+  --color-gold: #ffc34d;            /* Glowing gold accent (use sparingly) */
+  --color-gold-hover: #ffd173;      /* Accent hover */
+  --color-gold-deep: #d6982a;       /* Subtle pressed accent */
+
+  /* Semantic Tokens — Dark Editorial Sections */
+  --surface-primary: var(--color-brown);
+  --surface-deep: var(--color-espresso);
+  --surface-elevated: var(--color-brown-dark);
+  --surface-light: var(--color-pale-gold);
+  --surface-light-soft: var(--color-champagne);
+
+  --ink-on-dark: var(--color-pale-gold);
+  --ink-on-dark-muted: var(--color-pale-gold-muted);
+  --ink-on-dark-subtle: var(--color-pale-gold-dim);
+  --ink-on-light: var(--color-espresso);
+  --ink-on-light-muted: #5a3c20;
+
+  --line-on-dark: rgba(241, 217, 168, 0.2);
+  --line-on-dark-strong: rgba(241, 217, 168, 0.42);
+  --line-on-light: rgba(67, 41, 19, 0.18);
+  --line-on-light-strong: rgba(67, 41, 19, 0.36);
+
+  /* Typography — bound via next/font in src/app/layout.tsx */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-jost), "Jost", system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Layout */
+  --nav-height: 4.5rem;
+  --container-max: 84rem;
+}
+
+@theme inline {
+  --color-espresso: var(--color-espresso);
+  --color-brown-dark: var(--color-brown-dark);
+  --color-brown: var(--color-brown);
+  --color-brown-soft: var(--color-brown-soft);
+  --color-brown-light: var(--color-brown-light);
+
+  --color-champagne: var(--color-champagne);
+  --color-pale-gold: var(--color-pale-gold);
+  --color-pale-gold-muted: var(--color-pale-gold-muted);
+  --color-pale-gold-dim: var(--color-pale-gold-dim);
+
+  --color-gold: var(--color-gold);
+  --color-gold-hover: var(--color-gold-hover);
+  --color-gold-deep: var(--color-gold-deep);
+
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+}
